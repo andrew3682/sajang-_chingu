@@ -109,10 +109,25 @@ export default function WebLayout({ children }) {
             </div>
           </header>
 
-          {/* Centered Onboarding Content */}
-          <main className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
-            <div className="w-full max-w-xl bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
-              {children}
+          {/* Centered Onboarding Content with iPhone Mockup Frame */}
+          <main className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:py-10">
+            {/* Phone Device Outer Shell */}
+            <div className="w-full max-w-[400px] bg-slate-900 rounded-[52px] p-3 shadow-2xl shadow-slate-900/30 border-4 border-slate-200/70 relative">
+              {/* Phone Inner Bezel & Screen */}
+              <div className="w-full bg-white rounded-[42px] overflow-hidden flex flex-col relative min-h-[740px] border border-slate-100">
+                {/* Dynamic Island Pill */}
+                <div className="w-full pt-3 pb-1 flex justify-center bg-white sticky top-0 z-30">
+                  <div className="w-28 h-6 bg-black rounded-full flex items-center justify-between px-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-950/60 border border-slate-800"></div>
+                    <div className="w-2 h-2 rounded-full bg-slate-900"></div>
+                  </div>
+                </div>
+
+                {/* Actual Screen Content */}
+                <div className="flex-1 flex flex-col">
+                  {children}
+                </div>
+              </div>
             </div>
           </main>
         </div>

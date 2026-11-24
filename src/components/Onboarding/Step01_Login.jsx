@@ -1,6 +1,5 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
 
 export default function Step01_Login() {
   const { setOnboardingStep, showToast } = useApp();
@@ -16,64 +15,75 @@ export default function Step01_Login() {
   };
 
   return (
-    <div className="flex flex-col p-6 sm:p-10 space-y-8">
-      {/* Top Header */}
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-extrabold text-blue-600 bg-blue-100/70 px-3 py-1 rounded-full">
-          01_로그인 / 온보딩
-        </span>
-        <span className="text-xs text-slate-400 font-semibold">1 / 4 단계</span>
+    <div className="flex flex-col min-h-[640px] h-full justify-between px-6 py-6 sm:px-8 sm:py-8 select-none">
+      {/* Top Header Logo */}
+      <div className="flex items-center space-x-2 pt-1">
+        <div className="w-7 h-7 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 flex items-center justify-center shadow-sm shadow-blue-500/20">
+          <div className="w-5 h-5 bg-white rounded-lg flex flex-col items-center justify-center p-0.5">
+            <div className="flex space-x-1.5 mb-0.5">
+              <span className="w-1 h-1 rounded-full bg-blue-600"></span>
+              <span className="w-1 h-1 rounded-full bg-blue-600"></span>
+            </div>
+            <div className="w-2.5 h-1 border-b-[1.5px] border-blue-600 rounded-full"></div>
+          </div>
+        </div>
+        <span className="text-base font-black tracking-tight text-slate-900">사장친구</span>
       </div>
 
-      {/* Hero Content */}
-      <div className="flex flex-col items-center text-center py-4">
-        {/* Animated App Character/Mascot Icon */}
-        <div className="relative mb-6">
-          <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-blue-600 to-sky-400 p-0.5 shadow-xl shadow-blue-500/25 flex items-center justify-center">
-            <div className="w-full h-full bg-white rounded-[22px] flex flex-col items-center justify-center p-3">
-              {/* Cute AI Face */}
-              <div className="flex items-center space-x-4 mb-2">
-                <div className="w-2.5 h-2.5 bg-blue-600 rounded-full animate-bounce"></div>
-                <div className="w-2.5 h-2.5 bg-blue-600 rounded-full animate-bounce" style={{ animationDelay: '0.15s' }}></div>
+      {/* Center Hero Area */}
+      <div className="flex flex-col items-center text-center my-auto py-8">
+        {/* Blue Mascot Icon Badge */}
+        <div className="relative mb-8">
+          <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-[32px] bg-gradient-to-b from-[#3B82F6] to-[#1D4ED8] p-1 shadow-2xl shadow-blue-500/30 flex items-center justify-center">
+            <div className="w-full h-full bg-white rounded-[28px] flex flex-col items-center justify-center shadow-inner">
+              {/* Cute Mascot Face */}
+              <div className="flex space-x-4 mb-2.5">
+                <div className="w-2 h-2.5 bg-slate-800 rounded-full"></div>
+                <div className="w-2 h-2.5 bg-slate-800 rounded-full"></div>
               </div>
-              <div className="w-6 h-3 border-b-2 border-blue-600 rounded-full"></div>
+              <div className="w-6 h-3 border-b-[2.5px] border-slate-800 rounded-full"></div>
             </div>
-          </div>
-          <div className="absolute -top-1 -right-1 bg-amber-400 text-white p-1 rounded-full shadow-md animate-pulse">
-            <Sparkles className="w-4 h-4" />
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm font-bold text-blue-600 tracking-tight mb-2">
-          개인 사업하는 소상공인 사장님을 위한
+        {/* Catchphrase & Subtitle */}
+        <p className="text-sm font-bold text-blue-600 tracking-tight mb-2.5">
+          개인 사업하는 사장님을 위한
         </p>
 
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight mb-3">
+        <h1 className="text-2xl sm:text-[28px] font-black text-slate-900 leading-snug tracking-tight mb-4">
           사장님의 매장이<br />
-          <span className="text-blue-600">더 잘될 수 있도록</span>
-        </h2>
+          <span className="text-[#2563EB]">더 잘될 수 있도록</span>
+        </h1>
 
-        <p className="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed font-normal">
-          날씨부터 재고, 마케팅까지 매일 먼저 분석해 준비하는<br />
-          초지역 AI 비서 웹 대시보드에 오신 것을 환영합니다.
+        <p className="text-xs sm:text-sm text-slate-400 font-medium leading-relaxed max-w-xs">
+          날씨부터 재고, 마케팅까지<br />
+          매일 먼저 준비하는 AI 비서예요.
         </p>
       </div>
 
-      {/* CTA Buttons */}
-      <div className="space-y-3 pt-2">
+      {/* Bottom Login Buttons */}
+      <div className="space-y-3 pt-4">
+        {/* Kakao Login Button */}
         <button
           onClick={handleKakaoLogin}
-          className="w-full flex items-center justify-center space-x-2.5 py-4 px-4 bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-bold rounded-2xl shadow-sm transition active:scale-[0.99] text-sm"
+          type="button"
+          className="w-full flex items-center justify-center space-x-2 py-4 px-4 bg-[#FEE500] hover:bg-[#FDD835] active:scale-[0.99] text-[#191919] font-bold rounded-2xl shadow-sm transition duration-150 text-sm"
         >
-          <MessageCircle className="w-5 h-5 fill-current" />
-          <span>카카오톡으로 3초 만에 시작하기</span>
+          {/* Kakao Talk Speech Bubble Icon */}
+          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12 3C6.477 3 2 6.477 2 10.767c0 2.766 1.83 5.19 4.606 6.55l-1.173 4.316a.5.5 0 0 0 .74.558l5.068-3.346c.25.016.503.024.759.024 5.523 0 10-3.477 10-7.767C22 6.477 17.523 3 12 3z" />
+          </svg>
+          <span className="tracking-tight">카카오톡으로 로그인</span>
         </button>
 
+        {/* Other Method Button */}
         <button
           onClick={handleOtherLogin}
-          className="w-full py-3.5 px-4 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-2xl border border-slate-200 shadow-sm transition active:scale-[0.99] text-xs"
+          type="button"
+          className="w-full py-4 px-4 bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 font-bold rounded-2xl border border-slate-200/90 shadow-sm transition duration-150 text-sm tracking-tight"
         >
-          휴대폰 번호 또는 이메일로 시작
+          다른 방법으로 로그인
         </button>
       </div>
     </div>
