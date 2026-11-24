@@ -4,7 +4,7 @@ const AppContext = createContext();
 
 export function AppProvider({ children }) {
   // Navigation State: 'onboarding' | 'main'
-  const [appMode, setAppMode] = useState('main'); // default to 'main' so user immediately sees the rich dashboard, can easily toggle to 'onboarding'
+  const [appMode, setAppMode] = useState('onboarding'); // default to 'onboarding' so user starts with login & onboarding screen
   const [onboardingStep, setOnboardingStep] = useState(1); // 1, 2, 3, 4
   const [activeTab, setActiveTab] = useState('home'); // 'home' | 'forecast' | 'inventory' | 'marketing' | 'more'
 
